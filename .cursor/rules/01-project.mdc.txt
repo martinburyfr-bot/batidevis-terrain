@@ -1,0 +1,35 @@
+# Projet : BâtiDevis Terrain
+
+## Contexte
+App mobile-first pour les employés terrain des TPE du bâtiment.
+Interface ultra simple, pensée pour un usage sur smartphone sur chantier.
+L'app de gestion pour les chefs et responsables est dans batidevis-gestion.
+
+## Ce que cette app permet (uniquement)
+- Voir son planning du jour et de la semaine
+- Remplir le rapport journalier (tâches, avancé %, incidents, photos)
+- Uploader des photos de chantier
+- Consulter les documents de son chantier
+- Voir ses soldes et historique de congés
+- Soumettre une demande de congé
+
+## Stack
+- Next.js 14, App Router, TypeScript strict, Tailwind CSS, shadcn/ui
+- Supabase Auth + PostgreSQL + Storage (même projet que batidevis-gestion)
+- Zod pour les validations, date-fns pour les dates
+- Pas d'OpenAI, pas de Stripe, pas de Resend dans ce repo
+
+## UX — règles strictes
+- Navigation : BottomNav fixe en bas, 4 onglets max
+- Boutons minimum 52px de hauteur
+- Texte minimum 16px partout
+- Formulaire rapport : stepper, une section à la fois
+- Accès caméra natif pour les photos (pas de lib externe)
+- Jamais de données financières (devis, factures, montants)
+- Messages simples, pas de jargon
+- Si pas d'affectation aujourd'hui : message clair "Pas d'affectation aujourd'hui"
+
+## Sécurité
+- Jamais la service role key dans ce repo
+- RLS Supabase gère l'isolation — un employé ne voit que ses données
+- Un employé ne peut jamais accéder aux routes (gestion)
